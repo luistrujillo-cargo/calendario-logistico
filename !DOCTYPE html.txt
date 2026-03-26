@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Solicitud</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input, select, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #2c7be5;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1a5edb;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Registro de Solicitud</h2>
+
+  <input type="text" id="responsable" placeholder="Responsable">
+
+  <input type="date" id="fecha">
+
+  <select id="tipo">
+    <option value="">Tipo de operación</option>
+    <option value="Entrada">Entrada</option>
+    <option value="Salida">Salida</option>
+  </select>
+
+  <input type="text" id="referencia" placeholder="Referencia">
+
+  <input type="text" id="cliente" placeholder="Cliente">
+
+  <input type="text" id="transportista" placeholder="Línea transportista">
+
+  <textarea id="comentario" placeholder="Comentario"></textarea>
+
+  <input type="time" id="horaInicio">
+
+  <select id="horario">
+    <option value="">Horario</option>
+    <option value="Matutino">Matutino</option>
+    <option value="Vespertino">Vespertino</option>
+  </select>
+
+  <button onclick="enviarSolicitud()">Enviar Solicitud</button>
+</div>
+
+<script>
+function enviarSolicitud() {
+
+  const data = {
+    responsable: document.getElementById('responsable').value,
+    fecha: document.getElementById('fecha').value,
+    tipo: document.getElementById('tipo').value,
+    referencia: document.getElementById('referencia').value,
+    cliente: document.getElementById('cliente').value,
+    transportista: document.getElementById('transportista').value,
+    comentario: document.getElementById('comentario').value,
+    horaInicio: document.getElementById('horaInicio').value,
+    horario: document.getElementById('horario').value
+  };
+
+  // Validación
+  for (let key in data) {
+    if (!data[key]) {
+      alert('Faltan datos: ' + key);
+      return;
+    }
+  }
+
+  fetch('https://script.google.com/macros/s/AKfycbya1etzE5Nv4_rUCrOMhdtFKCbY-If3bn4689ufZ5CwaaCmVj_vCbGt5NFiK3h1quXzlw/exec', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(data)
+  })
+  .then(response => response.json())
+  .then(res => {
+      if(res.status === "ok"){
+        alert('✅ Solicitud enviada correctamente');
+        limpiarFormulario();
+      } else {
+        alert('❌ Error: ' + res.error);
+      }
+  })
+  .catch(error => {
+    alert('❌ Error de conexión');
+    console.error(error);
+  });
+}
+
+function limpiarFormulario() {
+  document.getElementById('responsable').value = "";
+  document.getElementById('fecha').value = "";
+  document.getElementById('tipo').value = "";
+  document.getElementById('referencia').value = "";
+  document.getElementById('cliente').value = "";
+  document.getElementById('transportista').value = "";
+  document.getElementById('comentario').value = "";
+  document.getElementById('horaInicio').value = "";
+  document.getElementById('horario').value = "";
+}
+</script>
+
+</body>
+</html>
